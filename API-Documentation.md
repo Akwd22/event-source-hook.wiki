@@ -1,7 +1,7 @@
 # Library Class
 ```ts
 /** Library `event-source-hook` static class that provides `EventSource` hooking utilities. */
-declare class ESHook {
+class ESHook {
   /* ------------------------------- Properties ------------------------------- */
 
   /** Hook function invoked when a new `EventSource` is instanced. */
@@ -48,20 +48,20 @@ declare class ESHook {
 
 # Interfaces
 ```ts
-export interface HookedEventSource extends EventSource {...}
+interface HookedEventSource extends EventSource {...}
 
 /* ------------------------------ Message Event ----------------------------- */
 
-export interface ExtendedMessageEvent extends MessageEvent {
+interface ExtendedMessageEvent extends MessageEvent {
   /** Tell that this event is simulated. */
   simulated?: boolean;
 }
 
-export interface MutableMessageEvent extends ExtendedMessageEvent {...}
+interface MutableMessageEvent extends ExtendedMessageEvent {...}
 
 /* --------------------------- Event Hook Function -------------------------- */
 
-export interface HookEventFunctionSync {
+interface HookEventFunctionSync {
   /**
    * Hook function used to modify or block the event just before being received.
    * @param type - Received event type.
@@ -72,7 +72,7 @@ export interface HookEventFunctionSync {
   (type: string, event: MutableMessageEvent, eventSource: HookedEventSource): MutableMessageEvent | null;
 }
 
-export interface HookEventFunctionAsync {
+interface HookEventFunctionAsync {
   /**
    * Async hook function used to modify or block the event just before being received.
    * @param type - Received event type.
@@ -83,11 +83,11 @@ export interface HookEventFunctionAsync {
   (type: string, event: MutableMessageEvent, eventSource: HookedEventSource, result: (event: MutableMessageEvent | null) => void): void;
 }
 
-export type HookEventFunction = HookEventFunctionSync | HookEventFunctionAsync;
+type HookEventFunction = HookEventFunctionSync | HookEventFunctionAsync;
 
 /* -------------------------- Create Hook Function -------------------------- */
 
-export interface HookCreateFunction {
+interface HookCreateFunction {
   /**
    * Hook function used to intercept new instanced `EventSource`.
    * @param eventSource New connection.
